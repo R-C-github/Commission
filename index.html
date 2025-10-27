@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="author" content="Rick C">
+    <link rel="stylesheet" href="style.css">
+    <title>Commission</title>
+  </head>
+  <body>
+    <script>
+        let sale = 0; // Temp prompt value
+        let salesTotal = 0;
+        let commissionTotal = 0;
+        let commissionRate = 0;
+        let total = 0;
+
+        let done = false; // Do While condition variable
+        
+        // Get sales numbers
+        do {
+            // Prompt for sale
+            sale = prompt("Enter the dollar amount for your sales a single sale at a time. Enter Done when you are finished.");
+            if (sale != null) // Make sure it isn't null
+            {
+                if (sale == "Done") // Check if the user has finished
+                {
+                    done = true;
+                    break; // If so break but update condition in case it matters
+                }
+                    sale = Number(sale); // Convert sale prompt string into a number
+                    salesTotal = salesTotal + sale; // add currently inputed sale into the total
+            }
+     
+        }
+        while (done == false);
+
+        // Calculate commission rate
+        if (salesTotal <= 0)
+        {
+            commissionRate = 0;
+        }
+        else if (salesTotal <= 499.99)
+        {
+            commissionRate = .05;
+        }
+        else if (salesTotal <= 999.99)
+        {
+            commissionRate = .1;
+        }
+        else if (salesTotal >= 1000)
+        {
+            commissionRate = .15;
+        }
+
+        // Calculate totals
+        commissionTotal = (salesTotal * commissionRate);
+        total = salesTotal + commissionTotal; // Calculate final total
+
+        commissionRate = commissionRate * 100; // Change from decimal to precentage number then add % in text
+
+        // Write output
+        document.write(`<div> <p><b>Hello &#60;username&#62;, Here is your Weekly Commission Report.</b><br><br>Your sales total is <span>$${salesTotal.toFixed(2)}</span>, so your commission rate is <span>${commissionRate}.00%</span><br>Your total commission is <span>$${commissionTotal.toFixed(2)}</span>.<br>Your total earnings are <span id="total">$${total.toFixed(2)}</span></p></div>`);
+    </script>
+ </body>
+</html>

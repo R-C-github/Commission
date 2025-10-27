@@ -1,0 +1,29 @@
+body {
+    font-family:'Courier New', Courier, monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+div {
+    border: 1px solid black;
+    border-radius: 7px;
+}
+
+
+p {
+    padding: 40px;
+    font-size: 1.4rem;
+}
+
+b {
+    font-size: 1.7rem;
+}
+
+span {
+    text-decoration: underline black;
+}
+
+#total {
+    font-weight: 600;
+}
